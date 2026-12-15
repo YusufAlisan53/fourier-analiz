@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fourier Serisi ve Fourier Dönüşümü Uygulaması</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Fourier Serisi ve Fourier Dönüşümü Analiz Uygulaması</h1>
+    <span>Zaman ve Frekans Bölgesi Analizi</span>
+  </header>
+
+  <main class="konteyner">
+    <section class="panel">
+      <h2>Sinyal Parametreleri</h2>
+      <div id="hataKutusu" class="hata-kutusu"></div>
+
+      <div class="alan">
+        <label for="sinyalTuru">Giriş Sinyali Türü</label>
+        <select id="sinyalTuru">
+          <option value="kare">Kare Dalga</option>
+          <option value="ucgen">Üçgen Dalga</option>
+          <option value="testere">Testere Dişi</option>
+          <option value="yarim_sinus">Yarım Dalga Doğrultulmuş Sinüs</option>
+          <option value="karisik">Sinüs + Kosinüs Toplamı</option>
+          <option value="ozel">Özel Sinyal (Formül Gir)</option>
+        </select>
+      </div>
+
+      <div class="ikili">
+        <div class="alan">
+          <label for="genlik">Genlik (A)</label>
+          <input type="number" id="genlik" value="1" step="0.2" min="0.1">
+        </div>
+        <div class="alan">
+          <label for="frekans">Frekans f0 (Hz)</label>
+          <input type="number" id="frekans" value="2" step="0.5" min="0.2">
+        </div>
+      </div>
+
+      <div class="alan">
+        <label for="harmonikSayi">Harmonik Sayısı (N)</label>
+        <div class="kaydirici">
+          <input type="range" id="harmonikSlider" min="1" max="50" value="7">
+          <input type="number" id="harmonikSayi" min="1" max="50" value="7">
+        </div>
+      </div>
+
+      <div class="alan" id="ozelAlan" style="display: none;">
+        <label for="ozelFormul">Özel Formül x(t)</label>
+        <input type="text" id="ozelFormul" value="A*sin(2*pi*f*t) + 0.5*cos(2*pi*3*f*t)">
+        <small>Kullanılabilir: t, A, f, pi, sin, cos, exp, abs</small>
+      </div>
+
+      <div class="butonlar">
+        <button id="btnHesapla" class="btn-mavi">Hesapla ve Çiz</button>
+        <button id="btnSifirla" class="btn-gri">Sıfırla</button>
+      </div>
+
+      <h2>Fourier Serisi Katsayıları</h2>
+      <div class="ozet">
+        <div>Periyot (T): <strong id="degerT">-</strong></div>
+        <div>w0: <strong id="degerW0">-</strong></div>
+        <div>DC (a0): <strong id="degerA0">-</strong></div>
+        <div>Harmonik: <strong id="degerN">-</strong></div>
+      </div>
+      <div class="tablo-kap">
+        <table class="katsayi-tablo">
+          <thead>
+            <tr><th>n</th><th>a_n</th><th>b_n</th><th>|c_n|</th></tr>
+          </thead>
+          <tbody id="katsayiGovde"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grafikler">
+      <div class="grafik-kart">
+        <div class="grafik-ust">
+          <h3>1. Giriş Sinyali x(t) ve Fourier Serisi Yaklaşımı</h3>
+          <div class="lejant">
+            <span><i class="cizgi mavi"></i>Giriş x(t)</span>
+            <span><i class="cizgi kesikli"></i><b id="lejantSeri">Fourier Serisi (N=7)</b></span>
+          </div>
+        </div>
+        <canvas id="canvasZaman"></canvas>
+      </div>
+
+      <div class="grafik-kart">
+        <div class="grafik-ust">
+          <h3>2. Fourier Dönüşümü - Genlik Spektrumu |X(f)|</h3>
+          <div class="lejant"><span><i class="cizgi yesil"></i>Genlik Spektrumu</span></div>
+        </div>
+        <canvas id="canvasGenlik"></canvas>
+      </div>
+
+      <div class="grafik-kart">
+        <div class="grafik-ust">
+          <h3>3. Fourier Dönüşümü - Faz Spektrumu ∠X(f)</h3>
+          <div class="lejant"><span><i class="cizgi mor"></i>Faz (Derece)</span></div>
+        </div>
+        <canvas id="canvasFaz"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
