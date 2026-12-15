@@ -1,5 +1,7 @@
 # Fourier Serisi ve Fourier Dönüşümü Analiz Uygulaması
 
+**Canlı Uygulama:** https://yusufalisan53.github.io/fourier-analiz/
+
 Seçilen veya formülü yazılan bir sinyalin Fourier serisini ve Fourier dönüşümünü tarayıcı üzerinde hesaplayıp çizen web aracı. Herhangi bir kütüphane ya da kurulum gerektirmez, doğrudan tarayıcıda çalışır.
 
 ![Uygulama Ekran Görüntüsü](screenshot.png)
